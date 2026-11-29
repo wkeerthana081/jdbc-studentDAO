@@ -212,7 +212,7 @@ class ProductDAO implements ProductOperations {
     }
 }
 
-public class task5 {
+public class task4 {
     public static void main(String[] args) {
         ProductOperations dao = new ProductDAO();
 
