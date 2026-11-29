@@ -63,7 +63,7 @@ class Employee {
     }
 }
 
-class DBConnection {
+class EmployeeDBConnection {
     private static final String URL = "jdbc:mysql://localhost:3306/employeeM";
     private static final String USER = "root";
     private static final String PASSWORD = "keerthu@8889";
@@ -78,7 +78,7 @@ class EmployeeDAO {
     public void insertEmployee(Employee emp) {
         String sql = "INSERT INTO employeeDetails (employeeId, employeeName, designation, salary, department) VALUES (?, ?, ?, ?, ?)";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = EmployeeDBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, emp.getEmployeeId());
@@ -97,7 +97,7 @@ class EmployeeDAO {
     public void searchEmployeeById(int employeeId) {
         String sql = "SELECT employeeId, employeeName, designation, salary, department FROM employeeDetails WHERE employeeId = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = EmployeeDBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setInt(1, employeeId);
@@ -116,7 +116,7 @@ class EmployeeDAO {
     public void updateSalary(int employeeId, double newSalary) {
         String sql = "UPDATE employeeDetails SET salary = ? WHERE employeeId = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = EmployeeDBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setDouble(1, newSalary);
@@ -134,7 +134,7 @@ class EmployeeDAO {
                 ? "UPDATE employeeDetails SET salary = salary + (salary * ? / 100.0) WHERE employeeId = ?"
                 : "UPDATE employeeDetails SET salary = ? WHERE employeeId = ?";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = EmployeeDBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
 
             ps.setDouble(1, percentageIncrement);
@@ -150,7 +150,7 @@ class EmployeeDAO {
     public void displayAllEmployees() {
         String sql = "SELECT employeeId, employeeName, designation, salary, department FROM employeeDetails";
 
-        try (Connection conn = DBConnection.getConnection();
+        try (Connection conn = EmployeeDBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
