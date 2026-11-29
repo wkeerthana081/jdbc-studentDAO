@@ -19,7 +19,7 @@ class Student{
     public int getStudentId(){
         return studentId;
     }
-    public void setStudentId(int studentID){
+    public void setStudentId(int studentId){
         this.studentId = studentId;
     }
     public String getStudentName(){
